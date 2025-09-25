@@ -14,29 +14,13 @@
 </head>
 
 <body>
-    <header class="header">
-        <div class="container header__container">
-            <div>
-                <a class="brand bold-text" href="/">Songs Reviewer</a>
-            </div>
-            <nav class="nav">
-                <ul class="nav__list">
-                    <li class="nav__item">
-                        <a class="nav__item__link" href="/">Home</a>
-                    </li>
-                    <li class="nav__item">
-                        <a class="nav__item__link" href="/songs">Songs</a>
-                    </li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+    <?php include __DIR__ . '/../partials/nav.php'; ?>
 
     <main>
         <?= $content; ?>
     </main>
 
-    <footer>
+    <footer class="footer">
         &copy; <?= date('Y'); ?> - Songs Reviewer
     </footer>
 </body>
