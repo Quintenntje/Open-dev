@@ -21,7 +21,7 @@
     </main>
 
     <footer class="footer">
-        &copy; <?= date('Y'); ?> - Songs Reviewer
+        &copy; <?= date('Y'); ?> - Series Reviewer
     </footer>
 </body>
 
