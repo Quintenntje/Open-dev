@@ -1,0 +1,174 @@
+/* Button component (BEM) */
+
+.button {
+  --button-bg: var(--primary);
+  --button-fg: var(--primary-foreground);
+  --button-border: transparent;
+  --button-radius: var(--radius);
+  --button-padding-y: 0.6rem;
+  --button-padding-x: 1rem;
+  --button-gap: 0.5rem;
+  --button-height: 2.5rem;
+  --button-ring: var(--ring);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+  height: var(--button-height);
+  padding: var(--button-padding-y) var(--button-padding-x);
+  border-radius: var(--button-radius);
+  border: 1px solid var(--button-border);
+  background: var(--button-bg);
+  color: var(--button-fg);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms ease, color 160ms ease,
+    border-color 160ms ease, box-shadow 160ms ease, transform 80ms ease;
+}
+
+.button:hover {
+  filter: brightness(0.98);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--button-bg) 25%, transparent),
+    0 0 0 2px var(--button-ring);
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Element: icon */
+.button__icon {
+  display: inline-flex;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* Sizes */
+.button--sm {
+  --button-padding-y: 0.45rem;
+  --button-padding-x: 0.75rem;
+  --button-height: 2rem;
+  font-size: 0.9rem;
+}
+
+.button--md {
+  --button-padding-y: 0.6rem;
+  --button-padding-x: 1rem;
+  --button-height: 2.5rem;
+  font-size: 1rem;
+}
+
+.button--lg {
+  --button-padding-y: 0.8rem;
+  --button-padding-x: 1.25rem;
+  --button-height: 3rem;
+  font-size: 1.05rem;
+}
+
+.button--full {
+  width: 100%;
+}
+
+/* Variants */
+.button--primary {
+  --button-bg: var(--primary);
+  --button-fg: var(--primary-foreground);
+  --button-border: var(--primary);
+}
+
+.button--secondary {
+  --button-bg: var(--secondary);
+  --button-fg: var(--secondary-foreground);
+  --button-border: var(--secondary);
+}
+
+/* Outline */
+.button--outline {
+  --button-bg: transparent;
+  --button-fg: var(--foreground);
+  --button-border: var(--border);
+  background: transparent;
+}
+
+.button--outline:hover {
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+
+/* Ghost */
+.button--ghost {
+  --button-bg: transparent;
+  --button-fg: var(--foreground);
+  --button-border: transparent;
+  background: transparent;
+}
+
+.button--ghost:hover {
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+
+/* With leading or trailing icon helpers */
+.button--icon-start .button__icon {
+  margin-right: 0.25rem;
+}
+.button--icon-end .button__icon {
+  margin-left: 0.25rem;
+}
+
+/* Loading state */
+.button--loading {
+  position: relative;
+  pointer-events: none;
+}
+
+.button--loading::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 0.75rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: button-spin 700ms linear infinite;
+}
+
+@keyframes button-spin {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* High-contrast dark theme adjustments (uses .dark class on root) */
+.dark .button--outline:hover,
+.dark .button--ghost:hover {
+  background: color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+  .button:active {
+    transform: none;
+  }
+}

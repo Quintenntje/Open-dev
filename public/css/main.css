@@ -4,6 +4,9 @@
 @import "nav.css";
 @import "footer.css";
 @import "title.css";
+@import "button.css";
+@import "hero.css";
+@import "home.css";
 @import "card.css";
 
 .container {
