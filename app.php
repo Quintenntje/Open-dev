@@ -3,7 +3,7 @@
 require_once __DIR__ . '/autoload.php';
 
 //inladen van environment variabelen
-$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
+$dotenv = \Dotenv\Dotenv::createImmutable(__DIR__);
 $dotenv->safeLoad();
 
 require_once __DIR__ . '/config.php';
