@@ -9,7 +9,7 @@
   padding: 1rem;
   border-radius: var(--radius);
   background-color: var(--card);
-  box-shadow: 0 4px 2px -2px var(--border);
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
   overflow: hidden;
   margin-bottom: 1rem;
   text-decoration: none;
@@ -17,6 +17,12 @@
   transition: all 0.3s ease;
   cursor: pointer;
   display: block;
+  transform: translateY(0);
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
 
   .card__link--full {
     position: absolute;

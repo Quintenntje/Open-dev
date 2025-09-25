@@ -3,6 +3,7 @@
 @import "typography.css";
 @import "nav.css";
 @import "footer.css";
+@import "title.css";
 @import "card.css";
 
 .container {
