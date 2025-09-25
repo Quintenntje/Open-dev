@@ -8,6 +8,7 @@
 @import "hero.css";
 @import "home.css";
 @import "card.css";
+@import "input.css";
 
 .container {
   max-width: 1500px;

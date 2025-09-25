@@ -1,0 +1,31 @@
+.input__container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.input__icon {
+  position: absolute;
+  left: 0.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-foreground);
+}
+
+.input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding-left: 2rem;
+  color: var(--foreground);
+
+  &:focus {
+    outline: none;
+    border: 2px solid var(--ring);
+  }
+}
