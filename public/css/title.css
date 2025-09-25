@@ -8,13 +8,17 @@
   font-family: "Plein", sans-serif;
   font-size: 3rem;
   font-weight: 700;
-  color: var(--foreground);
+  color: var(--primary);
   margin: 0 0 0.5rem 0;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
   line-height: 1.2;
+}
+
+.page-title--smaller {
+  font-size: 2rem;
+}
+
+.page-title--black {
+  color: var(--foreground) !important;
 }
 
 .page-subtitle {

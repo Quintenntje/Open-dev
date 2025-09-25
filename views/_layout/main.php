@@ -16,7 +16,7 @@
 <body>
     <?php include __DIR__ . '/../partials/nav.php'; ?>
 
-    <main>
+    <main class="container">
         <?= $content; ?>
     </main>
 

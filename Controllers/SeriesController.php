@@ -6,7 +6,7 @@ use App\Models\Series;
 
 class SeriesController extends BaseController
 {
-    public static function list()
+    public static function list(): void
     {
         $list = Series::all();
 
@@ -17,12 +17,23 @@ class SeriesController extends BaseController
     }
 
 
-    public static function detail($id)
+    public static function detail($id): void
     {
         $series = Series::find($id);
 
         self::loadView('series/detail', [
             'series' => $series,
+        ]);
+    }
+
+    public static function search(): void
+    {
+        $name = $_GET['name'] ?? '';
+        $series = Series::search($name);
+
+        self::loadView('series/search', [
+            'search' => $name,
+            'series' => $series ?? [],
         ]);
     }
 }
