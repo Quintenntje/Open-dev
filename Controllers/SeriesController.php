@@ -15,4 +15,14 @@ class SeriesController extends BaseController
             'user' => 'Quinten',
         ]);
     }
+
+
+    public static function detail($id)
+    {
+        $series = Series::find($id);
+
+        self::loadView('series/detail', [
+            'series' => $series,
+        ]);
+    }
 }
