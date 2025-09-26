@@ -4,6 +4,7 @@
 </div>
 
 <section class="container">
+
     <div class="card__container">
         <?php foreach ($list as $series): ?>
             <div class="card">

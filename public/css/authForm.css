@@ -1,0 +1,49 @@
+.auth__card {
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.auth__form {
+  display: grid;
+  gap: 1rem;
+}
+
+.auth__fields {
+  display: grid;
+  gap: 1rem;
+}
+
+.auth__field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.auth__field .input {
+  padding-left: 0.75rem;
+}
+
+.auth__form .button {
+  margin-top: 0.5rem;
+}
+
+.auth__footer {
+  margin-top: 1rem;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+
+.auth__footer a {
+  color: var(--primary);
+}
+
+.auth__footer a:hover {
+  text-decoration: underline;
+}

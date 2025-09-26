@@ -6,3 +6,5 @@ $router->get('/', 'HomeController@index');
 $router->get('/series', 'SeriesController@list');
 $router->get('/series/(\d+)', 'SeriesController@detail');
 $router->get('/series/search', 'SeriesController@search');
+$router->get('/login', 'AuthController@login');
+$router->get('/register', 'AuthController@register');

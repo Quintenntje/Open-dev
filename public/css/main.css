@@ -9,6 +9,7 @@
 @import "home.css";
 @import "card.css";
 @import "input.css";
+@import "authForm.css";
 
 .container {
   max-width: 1500px;
@@ -53,4 +54,13 @@ section {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
+}
+
+.bg-gradient {
+  background: linear-gradient(
+    0deg,
+    color-mix(in oklab, var(--primary) 25%, transparent) 0%,
+    transparent 60%
+  );
+  min-height: 100vh;
 }
