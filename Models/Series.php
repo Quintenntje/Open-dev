@@ -14,4 +14,13 @@ class Series extends BaseModel
         return self::castToModel($db_items);
     }
 
+    protected function filterOnCategory($category)
+    {
+        $sql = 'SELECT * FROM `' . $this->table . '` WHERE `category` = :category';
+        $pdo_statement = $this->db->prepare($sql);
+        $pdo_statement->execute([':category' => $category]);
+        $db_items = $pdo_statement->fetchAll();
+        return self::castToModel($db_items);
+    }
+
 }

@@ -5,6 +5,13 @@
 
 <section class="container">
 
+    <select name="category" id="category">
+        <option value="">Filter by category</option>
+        <?php foreach ($categories as $category): ?>
+            <option value="<?= $category->id ?>"><?= $category->name ?></option>
+        <?php endforeach; ?>
+    </select>
+
     <div class="card__container">
         <?php foreach ($list as $series): ?>
             <div class="card">

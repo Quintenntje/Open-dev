@@ -11,10 +11,8 @@ class ProfileController extends BaseController
 
         if (!isset($_SESSION['user'])) {
 
-
             self::redirect('/login');
             return;
-
 
         }
 

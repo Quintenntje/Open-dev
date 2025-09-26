@@ -2,7 +2,9 @@
 
 namespace App\Controllers;
 
+
 use App\Models\Series;
+use App\Models\Category;
 
 class SeriesController extends BaseController
 {
@@ -10,8 +12,10 @@ class SeriesController extends BaseController
     {
         $list = Series::all();
 
+
         self::loadView('series/list', [
             'list' => $list,
+            'categories' => Category::all(),
             'user' => 'Quinten',
         ]);
     }
@@ -35,5 +39,10 @@ class SeriesController extends BaseController
             'search' => $name,
             'series' => $series ?? [],
         ]);
+    }
+
+    public static function filterOnCategory($category): void
+    {
+        $series = Series::filterOnCategory($category);
     }
 }
