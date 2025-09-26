@@ -20,6 +20,12 @@
 
                 <button type="submit" class="button button--primary button--full">Sign in</button>
 
+                <?php if (isset($error)): ?>
+                    <div class="center-content">
+                        <p class="auth__error"><?php echo $error; ?></p>
+                    </div>
+                <?php endif; ?>
+
 
                 <div>
                     <p class="auth__footer">No account? <a href="/register">Create one</a></p>

@@ -26,12 +26,18 @@
                 <li class="nav__item">
                     <a class="nav__item__link" href="/series">Series</a>
                 </li>
-                <li class="nav__item">
-                    <a href="/login" class="button button--md button--outline">Login</a>
-                </li>
-                <li class="nav__item">
-                    <a href="/register" class=" button button--md button--primary">Sign up</a>
-                </li>
+                <?php var_dump($_SESSION); if (isset($_SESSION['user'])): ?>
+                    <li class="nav__item">
+                        <a href="/logout" class="button button--md button--outline">Logout</a>
+                    </li>
+                <?php else: ?>
+                    <li class="nav__item">
+                        <a href="/login" class="button button--md button--outline">Login</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="/register" class=" button button--md button--primary">Sign up</a>
+                    </li>
+                <?php endif; ?>
             </ul>
         </nav>
 

@@ -7,13 +7,41 @@ use App\Models\User;
 
 class AuthController extends BaseController
 {
-    public static function login(): void
+    public function login(): void
     {
+        if (isset($_SESSION['user'])) {
+            self::redirect('/');
+        }
         self::loadView('/login');
     }
 
-    public static function register(): void
+    public function loginPost()
     {
+        $email = $_POST['email'];
+        $password = $_POST['password'];
+
+        $user = User::findByEmail($email);
+        if (!$user || !isset($user->email) || $user->email !== $email) {
+            self::loadView('/login', ['error' => 'Invalid email or password']);
+
+            return;
+        }
+
+        if (!password_verify($password, $user->password)) {
+            self::loadView('/login', ['error' => 'Invalid email or password']);
+            return;
+        }
+
+        $_SESSION['user'] = $user->id;
+        self::redirect('/login');
+    }
+
+
+    public function register(): void
+    {
+        if (isset($_SESSION['user'])) {
+            self::redirect('/');
+        }
         self::loadView('/register');
     }
 
@@ -22,8 +50,6 @@ class AuthController extends BaseController
         $name = $_POST['name'];
         $email = $_POST['email'];
         $password = $_POST['password'];
-
-        var_dump($name, $email, $password);
 
         $user = User::findByEmail($email);
 
@@ -35,8 +61,7 @@ class AuthController extends BaseController
 
         $user = User::create($name, $email, $password);
 
-        $_SESSION['user'] = $user;
-
+        $_SESSION['user'] = $user->id;
 
 
         self::redirect('/login');

@@ -14,6 +14,7 @@
 </head>
 
 <body>
+
     <?php include __DIR__ . '/../partials/nav.php'; ?>
 
     <main>

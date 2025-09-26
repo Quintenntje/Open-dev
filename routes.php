@@ -7,5 +7,6 @@ $router->get('/series', 'SeriesController@list');
 $router->get('/series/(\d+)', 'SeriesController@detail');
 $router->get('/series/search', 'SeriesController@search');
 $router->get('/login', 'AuthController@login');
+$router->post('/login', 'AuthController@loginPost');
 $router->get('/register', 'AuthController@register');
 $router->post('/register', 'AuthController@registerPost');
