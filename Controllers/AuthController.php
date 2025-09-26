@@ -66,4 +66,10 @@ class AuthController extends BaseController
 
         self::redirect('/login');
     }
+
+    public function logout()
+    {
+        unset($_SESSION['user']);
+        self::redirect('/login');
+    }
 }

@@ -26,7 +26,7 @@
                 <li class="nav__item">
                     <a class="nav__item__link" href="/series">Series</a>
                 </li>
-                <?php var_dump($_SESSION); if (isset($_SESSION['user'])): ?>
+                <?php if (isset($_SESSION['user'])): ?>
                     <li class="nav__item">
                         <a href="/logout" class="button button--md button--outline">Logout</a>
                     </li>
