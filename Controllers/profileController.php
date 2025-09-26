@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Controllers;
+
+use App\Controllers\BaseController;
+
+class ProfileController extends BaseController
+{
+    public function profile()
+    {
+
+        if (!isset($_SESSION['user'])) {
+
+
+            self::redirect('/login');
+            return;
+
+
+        }
+
+        self::loadView('profile/profile', [
+            'user' => $_SESSION['user'],
+        ]);
+
+
+    }
+}
