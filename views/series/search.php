@@ -1,9 +1,8 @@
-<div class="page-header">
+<div class="page-header pc-only">
     <?php if (!empty($search)): ?>
-        <h2 class="page-title page-title--black page-title--smaller">Search Results for: <?= htmlspecialchars($search) ?>
+        <h2 class="page-title page-title--black page-title--smaller ">Search Results for: <?= htmlspecialchars($search) ?>
         </h2>
     <?php endif ?>
-
 </div>
 
 <section class="container">

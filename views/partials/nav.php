@@ -1,3 +1,6 @@
+<?php
+$current_url = $_SERVER['REQUEST_URI'];
+?>
 <header class="header">
     <div class="container header__container">
         <div>
@@ -78,7 +81,7 @@
 
         <div class="header__mobile">
             <div class="header__search-mobile">
-                <a href="/search" class="search-link">
+                <a href="/search" class="search-link <?php if ($current_url == '/search') echo 'search-link--active'; ?>">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                         class="lucide lucide-search">
