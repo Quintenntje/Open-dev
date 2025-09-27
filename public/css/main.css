@@ -68,3 +68,14 @@ section {
   );
   min-height: 100vh;
 }
+
+.mobile-only {
+  @media (min-width: 900px) {
+    display: none;
+  }
+}
+.pc-only {
+  @media (max-width: 900px) {
+    display: none;
+  }
+}

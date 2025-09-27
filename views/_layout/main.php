@@ -24,6 +24,11 @@
     <footer class="footer">
         &copy; <?= date('Y'); ?> - Series Reviewer
     </footer>
+
+    <script type="module" src="/js/main.js?v=<?php if ($_ENV['DEV_MODE'] == "true") {
+        echo time();
+    }
+    ; ?>"></script>
 </body>
 
 </html>
