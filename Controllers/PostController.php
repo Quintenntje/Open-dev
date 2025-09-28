@@ -84,6 +84,46 @@ class PostController extends BaseController
 
     }
 
+    public function edit($id): void
+    {
+
+        $post = Post::find($id);
+
+        self::loadView('post/edit', [
+            'post' => $post,
+            'categories' => Category::all(),
+            'selectedCategory' => $post->category_id,
+            'featuredImage' => $post->featured_image,
+        ]);
+    }
+
+    public function editPost($id): void
+    {
+        if (!isset($_SESSION['user'])) {
+            self::redirect('/login');
+        }
+
+        $post = Post::find($id);
+
+        if ($post->user_id !== $_SESSION['user']) {
+            self::redirect('/profile');
+        }
+
+        $data = [
+            'id' => $id,
+            'name' => $_POST['name'] ?? null,
+            'description' => $_POST['description'] ?? null,
+            'category_id' => $_POST['category_id'] ?? null,
+            'featured_image' => $_FILES['featured_image']['name'] ?? $post->featured_image,
+        ];
+
+
+
+        Post::update($data);
+
+        self::redirect('/profile');
+    }
+
     public static function search(): void
     {
         $name = $_GET['name'] ?? '';

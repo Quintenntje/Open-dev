@@ -47,7 +47,7 @@
                         <?php foreach ($posts as $post): ?>
                             <div class="post-card">
                                 <a class="post-card__delete button button--sm button--outline button--outline-danger"
-                                    href="/posts/<?= $post->id ?>/delete"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                    href="/post/<?= $post->id ?>/delete"><svg xmlns="http://www.w3.org/2000/svg" width="24"
                                         height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round"
                                         class="lucide lucide-trash2-icon lucide-trash-2">
@@ -59,8 +59,8 @@
                                     </svg></a>
                                 <h3 class="post-card__title"><?= htmlspecialchars($post->name) ?></h3>
                                 <p class="post-card__description"><?= htmlspecialchars($post->description) ?></p>
-                                <a href="/posts/<?= $post->id ?>" class="button button--sm button--primary">View Post</a>
-                                <a href="/posts/<?= $post->id ?>/edit" class="button button--sm button--primary">Edit Post</a>
+                                <a href="/post/<?= $post->id ?>" class="button button--sm button--primary">View Post</a>
+                                <a href="/post/<?= $post->id ?>/edit" class="button button--sm button--primary">Edit Post</a>
                             </div>
 
                         <?php endforeach; ?>

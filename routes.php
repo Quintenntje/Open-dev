@@ -8,6 +8,8 @@ $router->get('/posts/(\d+)', 'PostController@detail');
 $router->get('/search', 'PostController@search');
 $router->get('/new', 'PostController@new');
 $router->post('/post/create', 'PostController@create');
+$router->get('/post/(\d+)/edit', 'PostController@edit');
+$router->post('/post/(\d+)/edit', 'PostController@editPost');
 
 $router->get('/login', 'AuthController@login');
 $router->post('/login', 'AuthController@loginPost');

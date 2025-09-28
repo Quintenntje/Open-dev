@@ -13,6 +13,15 @@ class Post extends BaseModel
         return self::castToModel($db_items);
     }
 
+    protected function update($data)
+    {
+        $sql = 'UPDATE `' . $this->table . '` SET `name` = :name, `description` = :description, `category_id` = :category_id, `featured_image` = :featured_image WHERE `id` = :id';
+        $pdo_statement = $this->db->prepare($sql);
+        $pdo_statement->execute([':name' => $data['name'], ':description' => $data['description'], ':category_id' => $data['category_id'], ':featured_image' => $data['featured_image'], ':id' => $data['id']]);
+        $db_items = $pdo_statement->fetchObject();
+        return self::castToModel($db_items);
+    }
+
     protected function search($name)
     {
         $sql = 'SELECT * FROM `' . $this->table . '` WHERE `name` LIKE :name';
