@@ -5,24 +5,23 @@
 
     <div class="post-form-container">
         <form action="/post/create" method="POST" class="post-form" enctype="multipart/form-data">
-            <input type="hidden" name="user_id" value="<?= $_SESSION['user'] ?>">
             <div class="form-group">
                 <label for="title" class="form-label">Title *</label>
-                <input type="text" id="title" name="title" class="input" placeholder="Enter your post title" required
-                    value="<?= htmlspecialchars($_POST['title'] ?? '') ?>">
+                <input type="text" id="title" name="name" class="input" placeholder="Enter your post title" required
+                    value="<?= htmlspecialchars($_POST['name'] ?? '') ?>">
             </div>
 
             <div class="form-group">
                 <label for="content" class="form-label">Content *</label>
-                <textarea id="content" name="content" class="textarea" rows="12"
+                <textarea id="content" name="description" class="textarea" rows="12"
                     placeholder="Write your post content here..."
-                    required><?= htmlspecialchars($_POST['content'] ?? '') ?></textarea>
+                    required><?= htmlspecialchars($_POST['description'] ?? '') ?></textarea>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="category" class="form-label">Category *</label>
-                    <select id="category" name="category" class="select" required>
+                    <select id="category" name="category_id" class="select" required>
                         <option value="">Select a category *</option>
                         <?php if (isset($categories)): ?>
                             <?php foreach ($categories as $category): ?>
@@ -54,7 +53,7 @@
 
             <div class="form-actions">
                 <a href="/profile" class="button button--md button--ghost">Cancel</a>
-                <button type="submit" name="action" value="publish" class="button button--md button--primary">Publish
+                <button type="submit" value="publish" class="button button--md button--primary">Publish
                     Post</button>
             </div>
         </form>

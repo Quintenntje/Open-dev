@@ -42,7 +42,6 @@ class PostController extends BaseController
 
     public static function new(): void
     {
-
         if (!isset($_SESSION['user'])) {
             self::redirect('/login');
         }
@@ -50,6 +49,39 @@ class PostController extends BaseController
         self::loadView('post/new', [
             'categories' => Category::all(),
         ]);
+    }
+
+    public function create(): void
+    {
+
+        if (!isset($_SESSION['user'])) {
+            self::redirect('/login');
+        }
+
+        $data = [
+            'name' => $_POST['name'] ?? null,
+            'description' => $_POST['description'] ?? null,
+            'category_id' => $_POST['category_id'] ?? null,
+            'user_id' => $_SESSION['user'] ?? null,
+        ];
+
+        if (isset($_FILES['featured_image'])) {
+            $tmpName = $_FILES['featured_image']['tmp_name'];
+            $fileName = basename($_FILES['featured_image']['name']);
+            $uploadDir = __DIR__ . '/../public/uploads/';
+            move_uploaded_file($tmpName, $uploadDir . $fileName);
+            $data['featured_image'] = $fileName;
+        } else {
+            $data['featured_image'] = null;
+        }
+
+
+
+
+        Post::create($data);
+
+        self::redirect('/profile');
+
     }
 
     public static function search(): void

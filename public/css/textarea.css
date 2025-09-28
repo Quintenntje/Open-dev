@@ -12,6 +12,13 @@
   min-height: 200px;
   transition: border-color 0.2s ease;
 
+  &:user-invalid {
+    border-color: var(--destructive);
+  }
+  &:user-valid {
+    border-color: var(--success);
+  }
+
   &:focus {
     outline: none;
     border-color: var(--ring);

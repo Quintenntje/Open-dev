@@ -4,6 +4,15 @@ namespace App\Models;
 
 class Post extends BaseModel
 {
+    protected function create($data)
+    {
+        $sql = 'INSERT INTO `' . $this->table . '` (`name`, `description`, `category_id`, `user_id`, `featured_image`) VALUES (:name, :description, :category_id, :user_id, :featured_image)';
+        $pdo_statement = $this->db->prepare($sql);
+        $pdo_statement->execute([':name' => $data['name'], ':description' => $data['description'], ':category_id' => $data['category_id'], ':user_id' => $data['user_id'], ':featured_image' => $data['featured_image']]);
+        $db_items = $pdo_statement->fetchObject();
+        return self::castToModel($db_items);
+    }
+
     protected function search($name)
     {
         $sql = 'SELECT * FROM `' . $this->table . '` WHERE `name` LIKE :name';
