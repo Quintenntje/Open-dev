@@ -10,12 +10,18 @@ class PostController extends BaseController
 {
     public static function list(): void
     {
-        $list = Post::all();
 
+        if (isset($_GET['category'])) {
+            $selectedCategory = $_GET['category'];
+            $posts = Post::filterOnCategory($selectedCategory);
+        } else {
+            $posts = Post::all();
+        }
 
         self::loadView('post/list', [
-            'list' => $list,
+            'list' => $posts,
             'categories' => Category::all(),
+            'selectedCategory' => $selectedCategory,
         ]);
     }
 
@@ -38,10 +44,5 @@ class PostController extends BaseController
             'search' => $name,
             'posts' => $posts ?? [],
         ]);
-    }
-
-    public static function filterOnCategory($category): void
-    {
-        $post = Post::filterOnCategory($category);
     }
 }

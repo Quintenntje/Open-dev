@@ -16,7 +16,7 @@ class Post extends BaseModel
 
     protected function filterOnCategory($category)
     {
-        $sql = 'SELECT * FROM `' . $this->table . '` WHERE `category` = :category';
+        $sql = 'SELECT * FROM `' . $this->table . '` WHERE `category_id` = :category';
         $pdo_statement = $this->db->prepare($sql);
         $pdo_statement->execute([':category' => $category]);
         $db_items = $pdo_statement->fetchAll();

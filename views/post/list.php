@@ -4,27 +4,41 @@
 </div>
 
 <section class="container">
+    <form action="/posts" method="get">
 
-    <select name="category" id="category">
-        <option value="">Filter by category</option>
-        <?php foreach ($categories as $category): ?>
-            <option value="<?= $category->id ?>"><?= $category->name ?></option>
-        <?php endforeach; ?>
-    </select>
+        <select name="category" id="category" onchange="this.form.submit()">
+            <option value="">Filter by category</option>
+            <?php foreach ($categories as $category): ?>
+                <option value="<?= $category->id ?>" <?= isset($selectedCategory) && $selectedCategory == $category->id ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($category->name) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
 
-    <div class="card__container">
-        <?php foreach ($list as $post): ?>
-            <div class="card">
-                <div class="card__header">
-                    <div class="card__icon"></div>
-                    <div class="card__content">
-                        <h2 class="card__title"><?= htmlspecialchars($post->name) ?></h2>
-                        <p class="card__description"><?= htmlspecialchars($post->description) ?></p>
+    </form>
+    <?php if (!empty($list) && is_array($list)): ?>
+        <div class="card__container">
+
+            <?php foreach ($list as $post): ?>
+                <div class="card">
+                    <div class="card__header">
+                        <div class="card__icon"></div>
+                        <div class="card__content">
+                            <h2 class="card__title"><?= htmlspecialchars($post->name) ?></h2>
+                            <p class="card__description"><?= htmlspecialchars($post->description) ?></p>
+                        </div>
                     </div>
+                    <div class="card__meta">View Details</div>
+                    <a class="card__link--full" href="posts/<?= $post->id ?>"></a>
                 </div>
-                <div class="card__meta">View Details</div>
-                <a class="card__link--full" href="posts/<?= $post->id ?>"></a>
+            <?php endforeach; ?>
+        </div>
+    <?php else: ?>
+        <div class="empty-state">
+            <div class="empty-state__content">
+                <h3 class="empty-state__title">No posts found</h3>
+                <p class="empty-state__description">We couldn't find any posts matching your filter.</p>
             </div>
-        <?php endforeach; ?>
-    </div>
+        </div>
+    <?php endif; ?>
 </section>
