@@ -20,6 +20,7 @@ class ProfileController extends BaseController
         self::loadView('profile/profile', [
             'user' => $_SESSION['user'],
             'posts' => Post::postsByUser($_SESSION['user']),
+            "totalPosts" => Post::countPostsByUser($_SESSION['user']),
         ]);
 
 

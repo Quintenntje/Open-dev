@@ -32,4 +32,12 @@ class Post extends BaseModel
         return self::castToModel($db_items);
     }
 
+    protected function countPostsByUser($user)
+    {
+        $sql = 'SELECT COUNT(*) FROM `' . $this->table . '` WHERE `user_id` = :user';
+        $pdo_statement = $this->db->prepare($sql);
+        $pdo_statement->execute([':user' => $user]);
+        return $pdo_statement->fetchColumn();
+    }
+
 }

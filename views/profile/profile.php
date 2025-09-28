@@ -6,7 +6,7 @@
     <div class="profile-stats">
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-number">0</div>
+                <div class="stat-number"><?= $totalPosts ?></div>
                 <div class="stat-label">Total Posts</div>
             </div>
             <div class="stat-card">
