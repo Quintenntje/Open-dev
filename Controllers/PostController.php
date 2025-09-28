@@ -20,6 +20,7 @@ class PostController extends BaseController
             }
         } else {
             $posts = Post::all();
+            $selectedCategory = '';
         }
 
         self::loadView('post/list', [
