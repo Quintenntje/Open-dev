@@ -23,4 +23,13 @@ class Post extends BaseModel
         return self::castToModel($db_items);
     }
 
+    protected function postsByUser($user)
+    {
+        $sql = 'SELECT * FROM `' . $this->table . '` WHERE `user_id` = :user';
+        $pdo_statement = $this->db->prepare($sql);
+        $pdo_statement->execute([':user' => $user]);
+        $db_items = $pdo_statement->fetchAll();
+        return self::castToModel($db_items);
+    }
+
 }

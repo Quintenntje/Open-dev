@@ -112,8 +112,18 @@
   background: transparent;
 }
 
+.button--outline-danger {
+  &:hover {
+    background: color-mix(
+      in oklab,
+      var(--destructive) 8%,
+      transparent
+    ) !important;
+  }
+}
+
 .button--outline:hover {
-  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+  background: var(--destructive) !important;
 }
 
 /* Ghost */
@@ -126,6 +136,12 @@
 
 .button--ghost:hover {
   background: color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+
+.button--danger {
+  --button-bg: var(--destructive);
+  --button-fg: var(--destructive-foreground);
+  --button-border: var(--destructive);
 }
 
 /* With leading or trailing icon helpers */
