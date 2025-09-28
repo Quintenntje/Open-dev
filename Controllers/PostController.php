@@ -40,7 +40,7 @@ class PostController extends BaseController
         ]);
     }
 
-    public static function new(): void
+    public function new(): void
     {
         if (!isset($_SESSION['user'])) {
             self::redirect('/login');
