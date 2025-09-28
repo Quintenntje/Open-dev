@@ -40,6 +40,18 @@ class PostController extends BaseController
         ]);
     }
 
+    public static function new(): void
+    {
+
+        if (!isset($_SESSION['user'])) {
+            self::redirect('/login');
+        }
+
+        self::loadView('post/new', [
+            'categories' => Category::all(),
+        ]);
+    }
+
     public static function search(): void
     {
         $name = $_GET['name'] ?? '';
@@ -50,4 +62,6 @@ class PostController extends BaseController
             'posts' => $posts ?? [],
         ]);
     }
+
+
 }

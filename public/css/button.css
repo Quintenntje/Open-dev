@@ -122,7 +122,7 @@
   }
 }
 
-.button--outline:hover {
+.button--outline-danger:hover {
   background: var(--destructive) !important;
 }
 

@@ -6,6 +6,7 @@ $router->get('/', 'HomeController@index');
 $router->get('/posts', 'PostController@list');
 $router->get('/posts/(\d+)', 'PostController@detail');
 $router->get('/search', 'PostController@search');
+$router->get('/new', 'PostController@new');
 $router->get('/login', 'AuthController@login');
 $router->post('/login', 'AuthController@loginPost');
 $router->get('/register', 'AuthController@register');

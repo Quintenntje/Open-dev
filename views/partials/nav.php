@@ -17,7 +17,7 @@ $current_url = $_SERVER['REQUEST_URI'];
                         <circle cx="11" cy="11" r="8" />
                     </svg>
                     <label for="search" class="sr-only">Search for posts</label>
-                    <input class="input" type="text" name="name" placeholder="Search for posts">
+                    <input class="input input--search" type="text" name="name" placeholder="Search for posts">
                 </div>
             </form>
         </div>

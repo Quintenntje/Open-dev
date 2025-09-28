@@ -21,11 +21,53 @@
   padding: 0.5rem 0.75rem;
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  padding-left: 2rem;
   color: var(--foreground);
 
   &:focus {
     outline: none;
     border: 2px solid var(--ring);
+  }
+}
+
+.input.input--search {
+  padding-left: 2rem !important;
+}
+
+.file-input {
+  display: none;
+}
+
+.file-input-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+
+  &:hover {
+    border-color: var(--ring);
+    background-color: color-mix(in oklab, var(--ring) 10%, var(--muted));
+  }
+
+  svg {
+    margin-bottom: 0.5rem;
+    opacity: 0.7;
+  }
+
+  span {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+
+  small {
+    font-size: 0.75rem;
+    opacity: 0.8;
   }
 }

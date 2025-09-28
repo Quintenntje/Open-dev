@@ -10,6 +10,8 @@
 @import "authForm.css";
 @import "profile.css";
 @import "select.css";
+@import "form.css";
+@import "textarea.css";
 
 .container {
   max-width: 1500px;
