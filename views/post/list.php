@@ -4,10 +4,10 @@
 </div>
 
 <section class="container">
-    <form action="/posts" method="get">
+    <form class="filter-form" action="/posts" method="get">
 
-        <select name="category" id="category" onchange="this.form.submit()">
-            <option value="">Filter by category</option>
+        <select class="select" name="category" id="category" onchange="this.form.submit()">
+            <option class="select__option" value="">Filter by category</option>
             <?php foreach ($categories as $category): ?>
                 <option value="<?= $category->id ?>" <?= isset($selectedCategory) && $selectedCategory == $category->id ? 'selected' : '' ?>>
                     <?= htmlspecialchars($category->name) ?>

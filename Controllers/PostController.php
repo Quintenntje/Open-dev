@@ -14,6 +14,10 @@ class PostController extends BaseController
         if (isset($_GET['category'])) {
             $selectedCategory = $_GET['category'];
             $posts = Post::filterOnCategory($selectedCategory);
+
+            if (isset($selectedCategory) && $selectedCategory === '') {
+                $posts = Post::all();
+            }
         } else {
             $posts = Post::all();
         }

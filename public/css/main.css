@@ -5,12 +5,11 @@
 @import "footer.css";
 @import "title.css";
 @import "button.css";
-@import "hero.css";
-@import "home.css";
 @import "card.css";
 @import "input.css";
 @import "authForm.css";
 @import "profile.css";
+@import "select.css";
 
 .container {
   max-width: 1500px;

@@ -1,0 +1,22 @@
+.select {
+  max-width: 300px;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  color: var(--foreground);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+  margin-bottom: 1rem;
+
+  &:hover {
+    border-color: var(--ring);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--ring);
+  }
+}
