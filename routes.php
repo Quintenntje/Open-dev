@@ -3,9 +3,9 @@
 //$router->get('/', function() { echo 'Dit is de index vanuit de route'; });
 $router->setNamespace('\App\Controllers');
 $router->get('/', 'HomeController@index');
-$router->get('/series', 'SeriesController@list');
-$router->get('/series/(\d+)', 'SeriesController@detail');
-$router->get('/search', 'SeriesController@search');
+$router->get('/posts', 'PostController@list');
+$router->get('/posts/(\d+)', 'PostController@detail');
+$router->get('/search', 'PostController@search');
 $router->get('/login', 'AuthController@login');
 $router->post('/login', 'AuthController@loginPost');
 $router->get('/register', 'AuthController@register');

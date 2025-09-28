@@ -3,46 +3,45 @@
 namespace App\Controllers;
 
 
-use App\Models\Series;
+use App\Models\Post;
 use App\Models\Category;
 
-class SeriesController extends BaseController
+class PostController extends BaseController
 {
     public static function list(): void
     {
-        $list = Series::all();
+        $list = Post::all();
 
 
-        self::loadView('series/list', [
+        self::loadView('post/list', [
             'list' => $list,
             'categories' => Category::all(),
-            'user' => 'Quinten',
         ]);
     }
 
 
     public static function detail($id): void
     {
-        $series = Series::find($id);
+        $post = Post::find($id);
 
-        self::loadView('series/detail', [
-            'series' => $series,
+        self::loadView('post/detail', [
+            'post' => $post,
         ]);
     }
 
     public static function search(): void
     {
         $name = $_GET['name'] ?? '';
-        $series = Series::search($name);
+        $posts = Post::search($name);
 
-        self::loadView('series/search', [
+        self::loadView('post/search', [
             'search' => $name,
-            'series' => $series ?? [],
+            'posts' => $posts ?? [],
         ]);
     }
 
     public static function filterOnCategory($category): void
     {
-        $series = Series::filterOnCategory($category);
+        $post = Post::filterOnCategory($category);
     }
 }

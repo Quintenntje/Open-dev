@@ -22,7 +22,7 @@
     </main>
 
     <footer class="footer">
-        &copy; <?= date('Y'); ?> - Series Reviewer
+        &copy; <?= date('Y'); ?> - Open Dev
     </footer>
 
     <script type="module" src="/js/main.js?v=<?php if ($_ENV['DEV_MODE'] == "true") {

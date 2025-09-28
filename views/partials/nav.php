@@ -16,8 +16,8 @@ $current_url = $_SERVER['REQUEST_URI'];
                         <path d="m21 21-4.34-4.34" />
                         <circle cx="11" cy="11" r="8" />
                     </svg>
-                    <label for="search" class="sr-only">Search Series</label>
-                    <input class="input" type="text" name="name" placeholder="Search Series">
+                    <label for="search" class="sr-only">Search for posts</label>
+                    <input class="input" type="text" name="name" placeholder="Search for posts">
                 </div>
             </form>
         </div>
@@ -29,7 +29,7 @@ $current_url = $_SERVER['REQUEST_URI'];
                     <a class="nav__item__link" href="/">Home</a>
                 </li>
                 <li class="nav__item">
-                    <a class="nav__item__link" href="/series">Series</a>
+                    <a class="nav__item__link" href="/posts">Discover</a>
                 </li>
 
                 <?php if (isset($_SESSION['user'])): ?>

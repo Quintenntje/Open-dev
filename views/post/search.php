@@ -15,15 +15,15 @@
                     <path d="m21 21-4.34-4.34" />
                     <circle cx="11" cy="11" r="8" />
                 </svg>
-                <label for="search" class="sr-only">Search Series</label>
-                <input class="input" type="text" name="name" placeholder="Search Series">
+                <label for="search" class="sr-only">Search Posts</label>
+                <input class="input" type="text" name="name" placeholder="Search Posts">
             </div>
         </form>
     </div>
     <?php
-    if (!empty($series) && is_array($series)): ?>
+    if (!empty($posts) && is_array($posts)): ?>
         <div class="card__container">
-            <?php foreach ($series as $item): ?>
+            <?php foreach ($posts as $item): ?>
                 <div class="card">
                     <div class="card__header">
                         <div class="card__icon"></div>
@@ -33,14 +33,14 @@
                         </div>
                     </div>
                     <div class="card__meta">View Details</div>
-                    <a class="card__link--full" href="/series/<?= $item->id ?>"></a>
+                    <a class="card__link--full" href="/posts/<?= $item->id ?>"></a>
                 </div>
             <?php endforeach; ?>
         </div>
     <?php else: ?>
         <div class="center-content">
             <h2 class="page-title">No results found</h2>
-            <p class="page-subtitle">We couldn't find any series matching "<?= htmlspecialchars($search) ?>".</p>
+            <p class="page-subtitle">We couldn't find any posts matching "<?= htmlspecialchars($search) ?>".</p>
         </div>
 
     <?php endif; ?>

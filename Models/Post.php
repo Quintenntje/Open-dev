@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-class Series extends BaseModel
+class Post extends BaseModel
 {
     protected function search($name)
     {
