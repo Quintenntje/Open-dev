@@ -4,6 +4,10 @@
   color: var(--foreground);
 }
 
+.brand__highlight {
+  color: var(--primary);
+}
+
 .header {
   position: fixed;
   inset: 0;

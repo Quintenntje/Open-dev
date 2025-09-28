@@ -4,7 +4,7 @@ $current_url = $_SERVER['REQUEST_URI'];
 <header class="header">
     <div class="container header__container">
         <div>
-            <a class="brand bold-text" href="/">Series Reviewer</a>
+            <a class="brand bold-text" href="/">Open <span class="brand__highlight">Dev</span> </a>
         </div>
 
         <div class="header__search-desktop">
