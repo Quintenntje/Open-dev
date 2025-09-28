@@ -10,6 +10,7 @@ $router->get('/new', 'PostController@new');
 $router->post('/post/create', 'PostController@create');
 $router->get('/post/(\d+)/edit', 'PostController@edit');
 $router->post('/post/(\d+)/edit', 'PostController@editPost');
+$router->get('/post/(\d+)/delete', 'PostController@delete');
 
 $router->get('/login', 'AuthController@login');
 $router->post('/login', 'AuthController@loginPost');

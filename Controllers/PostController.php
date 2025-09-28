@@ -75,9 +75,6 @@ class PostController extends BaseController
             $data['featured_image'] = null;
         }
 
-
-
-
         Post::create($data);
 
         self::redirect('/profile');
@@ -117,9 +114,22 @@ class PostController extends BaseController
             'featured_image' => $_FILES['featured_image']['name'] ?? $post->featured_image,
         ];
 
-
-
         Post::update($data);
+
+        self::redirect('/profile');
+    }
+
+    public function delete($id): void
+    {
+
+        $post = Post::find($id);
+
+        Post::deleteById($id);
+
+        if (isset($_FILES['featured_image'])) {
+            $uploadDir = __DIR__ . '/../public/uploads/';
+            unlink($uploadDir . $post->featured_image);
+        }
 
         self::redirect('/profile');
     }

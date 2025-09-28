@@ -88,9 +88,9 @@ class BaseModel {
 
     //static method to call like: Model::deleteById(1);
     private function deleteById ( int $id ) {
-        $sql = 'DELETE FROM `' . $this->table . '` WHERE `' . $id . '` = :p_id';
+        $sql = 'DELETE FROM `' . $this->table . '` WHERE `' . $this->pk . '` = :id';
         $pdo_statement = $this->db->prepare($sql);
-        return $pdo_statement->execute( [ ':p_id' => $id ] );
+        return $pdo_statement->execute( [ ':id' => $id ] );
     }
 
     //public method to call like: $my_model->delete();
