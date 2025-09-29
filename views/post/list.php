@@ -29,7 +29,7 @@
                         </div>
                     </div>
                     <div class="card__meta">View Details</div>
-                    <a class="card__link--full" href="posts/<?= $post->id ?>"></a>
+                    <a class="card__link--full" href="post/<?= $post->id ?>"></a>
                 </div>
             <?php endforeach; ?>
         </div>

@@ -1,2 +1,35 @@
-<h1><?= $series->name ?></h1>
-<p><?= $series->description ?></p>
+<section class="container container--sm">
+    <div>
+        <?php if (!empty($post->featured_image)): ?>
+            <img src="/uploads/<?= htmlspecialchars($post->featured_image) ?>" alt="<?= htmlspecialchars($post->name) ?>">
+        <?php endif; ?>
+    </div>
+    <div>
+        <h1><?= htmlspecialchars($post->name) ?></h1>
+        <p><?= nl2br(htmlspecialchars($post->description)) ?></p>
+    </div>
+    <div class="comments">
+        <h2>Comments</h2>
+        <?php if (isset($_SESSION['user'])): ?>
+            <div class="comment-form">
+                <form action="/comments" method="post">
+                    <textarea class="textarea textarea--sm" name="comment" placeholder="Write a comment"></textarea>
+                    <button class="button button--md button--primary" type="submit">Add comment</button>
+                </form>
+            </div>
+
+        <?php else: ?>
+            <p><a class="link" href="/login">Login</a> to add a comment</p>
+        <?php endif; ?>
+        <div class="comments-list">
+            <?php foreach ($comments as $comment): ?>
+                <div class="comment">
+                    <p><?= htmlspecialchars($comment->content) ?></p>
+                </div>
+            <?php endforeach; ?>
+        </div>
+
+    </div>
+
+    </div>
+</section>

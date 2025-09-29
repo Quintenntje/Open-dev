@@ -5,6 +5,7 @@ namespace App\Controllers;
 
 use App\Models\Post;
 use App\Models\Category;
+use App\Models\Comment;
 
 class PostController extends BaseController
 {
@@ -33,10 +34,12 @@ class PostController extends BaseController
 
     public static function detail($id): void
     {
+        $comments = Comment::getCommentsByPost($id);
         $post = Post::find($id);
 
         self::loadView('post/detail', [
             'post' => $post,
+            'comments' => $comments,
         ]);
     }
 

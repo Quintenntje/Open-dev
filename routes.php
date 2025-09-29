@@ -4,7 +4,7 @@
 $router->setNamespace('\App\Controllers');
 $router->get('/', 'HomeController@index');
 $router->get('/posts', 'PostController@list');
-$router->get('/posts/(\d+)', 'PostController@detail');
+$router->get('/post/(\d+)', 'PostController@detail');
 $router->get('/search', 'PostController@search');
 $router->get('/new', 'PostController@new');
 $router->post('/post/create', 'PostController@create');

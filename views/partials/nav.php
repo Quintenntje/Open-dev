@@ -165,7 +165,7 @@ $current_url = $_SERVER['REQUEST_URI'];
                         <a class="mobile-menu__link" href="/">Home</a>
                     </li>
                     <li class="mobile-menu__item">
-                        <a class="mobile-menu__link" href="/series">Series</a>
+                        <a class="mobile-menu__link" href="/posts">Discover</a>
                     </li>
 
                 </ul>
