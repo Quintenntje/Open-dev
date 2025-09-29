@@ -13,6 +13,7 @@
 @import "select.css";
 @import "form.css";
 @import "textarea.css";
+@import "comments.css";
 
 .container {
   max-width: 1500px;

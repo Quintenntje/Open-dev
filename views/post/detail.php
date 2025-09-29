@@ -13,7 +13,7 @@
         <?php if (isset($_SESSION['user'])): ?>
             <div class="comment-form">
                 <form action="/comments/create/<?= $post->id ?>" method="post">
-                    <textarea class="textarea textarea--sm" name="content" placeholder="Write a comment"></textarea>
+                    <textarea class="comment-form__textarea textarea textarea--sm" name="content" placeholder="Write a comment"></textarea>
                     <button class="button button--md button--primary" type="submit">Add comment</button>
                 </form>
             </div>
@@ -21,7 +21,7 @@
         <?php else: ?>
             <p><a class="link" href="/login">Login</a> to add a comment</p>
         <?php endif; ?>
-        <div class="comments-list">
+        <div class="comments">
             <?php if (empty($comments) || $totalComments == 0): ?>
                 <div class="empty-state">
                     <div class="empty-state__content">
