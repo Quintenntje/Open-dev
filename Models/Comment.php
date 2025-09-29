@@ -16,11 +16,18 @@ class Comment extends BaseModel
 
     protected function getCommentsByPost($post_id)
     {
-        $sql = 'SELECT * FROM `' . $this->table . '` WHERE `post_id` = :post_id';
+        $sql = 'SELECT c.*, u.name AS user_name, u.email AS user_email
+                FROM comments c
+                JOIN users u ON c.user_id = u.id
+                WHERE c.post_id = :post_id
+                ORDER BY c.created_at ASC';
+
         $pdo_statement = $this->db->prepare($sql);
         $pdo_statement->execute([':post_id' => $post_id]);
+
         $db_items = $pdo_statement->fetchAll();
         return self::castToModel($db_items);
     }
+
 
 }

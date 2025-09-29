@@ -32,7 +32,7 @@
             </div>
 
             <div class="posts-content">
-                <?php if (empty($posts)): ?>
+                <?php if (empty($posts) || $totalPosts == 0): ?>
                     <div class="empty-state">
                         <div class="empty-state__content">
                             <h3 class="empty-state__title">No posts yet</h3>

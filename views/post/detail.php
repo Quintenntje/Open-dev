@@ -24,6 +24,8 @@
         <div class="comments-list">
             <?php foreach ($comments as $comment): ?>
                 <div class="comment">
+                    <p><?= htmlspecialchars($comment->user_name) ?></p>
+                    <p><?= date("d M Y H:i", strtotime($comment->created_at)); ?></p>
                     <p><?= htmlspecialchars($comment->content) ?></p>
                 </div>
             <?php endforeach; ?>
