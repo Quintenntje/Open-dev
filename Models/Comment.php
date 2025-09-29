@@ -5,5 +5,22 @@ namespace App\Models;
 class Comment extends BaseModel
 {
 
+    protected function create($data)
+    {
+        $sql = 'INSERT INTO `' . $this->table . '` (`post_id`, `user_id`, `content`) VALUES (:post_id, :user_id, :content)';
+        $pdo_statement = $this->db->prepare($sql);
+        $pdo_statement->execute([':post_id' => $data['post_id'], ':user_id' => $data['user_id'], ':content' => $data['content']]);
+        $db_items = $pdo_statement->fetchObject();
+        return self::castToModel($db_items);
+    }
+
+    protected function getCommentsByPost($post_id)
+    {
+        $sql = 'SELECT * FROM `' . $this->table . '` WHERE `post_id` = :post_id';
+        $pdo_statement = $this->db->prepare($sql);
+        $pdo_statement->execute([':post_id' => $post_id]);
+        $db_items = $pdo_statement->fetchAll();
+        return self::castToModel($db_items);
+    }
 
 }
