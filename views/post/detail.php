@@ -22,13 +22,24 @@
             <p><a class="link" href="/login">Login</a> to add a comment</p>
         <?php endif; ?>
         <div class="comments-list">
-            <?php foreach ($comments as $comment): ?>
-                <div class="comment">
-                    <p><?= htmlspecialchars($comment->user_name) ?></p>
-                    <p><?= date("d M Y H:i", strtotime($comment->created_at)); ?></p>
-                    <p><?= htmlspecialchars($comment->content) ?></p>
+            <?php if (empty($comments) || $totalComments == 0): ?>
+                <div class="empty-state">
+                    <div class="empty-state__content">
+                        <h3 class="empty-state__title">Get the conversation started</h3>
+                        <p class="empty-state__description">
+                            Be the first to comment on this post.
+                        </p>
+                    </div>
                 </div>
-            <?php endforeach; ?>
+            <?php else: ?>
+                <?php foreach ($comments as $comment): ?>
+                    <div class="comment">
+                        <p><?= htmlspecialchars($comment->user_name) ?></p>
+                        <p><?= date("d M Y H:i", strtotime($comment->created_at)); ?></p>
+                        <p><?= htmlspecialchars($comment->content) ?></p>
+                    </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
         </div>
 
     </div>
