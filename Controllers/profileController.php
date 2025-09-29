@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Controllers\BaseController;
 use App\Models\Post;
+use App\Models\Comment;
 
 class ProfileController extends BaseController
 {
@@ -21,6 +22,7 @@ class ProfileController extends BaseController
             'user' => $_SESSION['user'],
             'posts' => Post::postsByUser($_SESSION['user']),
             "totalPosts" => Post::countPostsByUser($_SESSION['user']),
+            "totalComments" => Comment::countCommentsByUser($_SESSION['user']),
         ]);
 
 

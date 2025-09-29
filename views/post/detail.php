@@ -9,7 +9,7 @@
         <p><?= nl2br(htmlspecialchars($post->description)) ?></p>
     </div>
     <div class="comments">
-        <h2>Comments</h2>
+        <h2>Comments (<?= $totalComments ?>)</h2>
         <?php if (isset($_SESSION['user'])): ?>
             <div class="comment-form">
                 <form action="/comments" method="post">

@@ -40,6 +40,7 @@ class PostController extends BaseController
         self::loadView('post/detail', [
             'post' => $post,
             'comments' => $comments,
+            'totalComments' => Comment::countCommentsByPost($id),
         ]);
     }
 

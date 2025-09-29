@@ -14,6 +14,22 @@ class Comment extends BaseModel
         return self::castToModel($db_items);
     }
 
+    protected function countCommentsByPost($post_id)
+    {
+        $sql = 'SELECT COUNT(*) FROM `' . $this->table . '` WHERE `post_id` = :post_id';
+        $pdo_statement = $this->db->prepare($sql);
+        $pdo_statement->execute([':post_id' => $post_id]);
+        return $pdo_statement->fetchColumn();
+    }
+
+    protected function countCommentsByUser($user_id)
+    {
+        $sql = 'SELECT COUNT(*) FROM `' . $this->table . '` WHERE `user_id` = :user_id';
+        $pdo_statement = $this->db->prepare($sql);
+        $pdo_statement->execute([':user_id' => $user_id]);
+        return $pdo_statement->fetchColumn();
+    }
+
     protected function getCommentsByPost($post_id)
     {
         $sql = 'SELECT c.*, u.name AS user_name, u.email AS user_email

@@ -14,7 +14,7 @@
                 <div class="stat-label">Total Reactions</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number">0</div>
+                <div class="stat-number"><?= $totalComments ?></div>
                 <div class="stat-label">Total Comments</div>
             </div>
             <div class="stat-card">
