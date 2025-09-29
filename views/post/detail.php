@@ -12,8 +12,8 @@
         <h2>Comments (<?= $totalComments ?>)</h2>
         <?php if (isset($_SESSION['user'])): ?>
             <div class="comment-form">
-                <form action="/comments" method="post">
-                    <textarea class="textarea textarea--sm" name="comment" placeholder="Write a comment"></textarea>
+                <form action="/comments/create/<?= $post->id ?>" method="post">
+                    <textarea class="textarea textarea--sm" name="content" placeholder="Write a comment"></textarea>
                     <button class="button button--md button--primary" type="submit">Add comment</button>
                 </form>
             </div>
