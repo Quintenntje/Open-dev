@@ -5,15 +5,16 @@
         <?php endif; ?>
     </div>
     <div>
-        <h1><?= htmlspecialchars($post->name) ?></h1>
-        <p><?= nl2br(htmlspecialchars($post->description)) ?></p>
+        <h1 class="post-detail__title"><?= htmlspecialchars($post->name) ?></h1>
+        <p class="post-detail__description"><?= nl2br(htmlspecialchars($post->description)) ?></p>
     </div>
     <div class="comments">
         <h2>Comments (<?= $totalComments ?>)</h2>
         <?php if (isset($_SESSION['user'])): ?>
             <div class="comment-form">
                 <form action="/comments/create/<?= $post->id ?>" method="post">
-                    <textarea class="comment-form__textarea textarea textarea--sm" name="content" placeholder="Write a comment"></textarea>
+                    <textarea class="comment-form__textarea textarea textarea--sm" name="content"
+                        placeholder="Write a comment"></textarea>
                     <button class="button button--md button--primary" type="submit">Add comment</button>
                 </form>
             </div>
@@ -34,8 +35,10 @@
             <?php else: ?>
                 <?php foreach ($comments as $comment): ?>
                     <div class="comment">
-                        <p><?= htmlspecialchars($comment->user_name) ?></p>
-                        <p><?= date("d M Y H:i", strtotime($comment->created_at)); ?></p>
+                        <p><?= htmlspecialchars($comment->user_name) ?> -
+                            <?= date("d M", strtotime($comment->created_at)); ?>
+                        </p>
+
                         <p><?= htmlspecialchars($comment->content) ?></p>
                     </div>
                 <?php endforeach; ?>

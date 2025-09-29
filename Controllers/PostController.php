@@ -2,10 +2,10 @@
 
 namespace App\Controllers;
 
-
 use App\Models\Post;
 use App\Models\Category;
 use App\Models\Comment;
+use App\Models\PostVote;
 
 class PostController extends BaseController
 {
@@ -19,9 +19,26 @@ class PostController extends BaseController
             if (isset($selectedCategory) && $selectedCategory === '') {
                 $posts = Post::all();
             }
+
+            if (!empty($posts) && is_array($posts)) {
+                foreach ($posts as $post) {
+                    $post->votes = PostVote::totalVotesByPost($post->id) ?? 0;
+                    $post->voted = PostVote::votedByUser($post->id, $_SESSION['user'] ?? 0);
+                    $post->comments_count = Comment::countCommentsByPost($post->id);
+                }
+            }
+
         } else {
             $posts = Post::all();
             $selectedCategory = '';
+
+            if (!empty($posts) && is_array($posts)) {
+                foreach ($posts as $post) {
+                    $post->votes = PostVote::totalVotesByPost($post->id) ?? 0;
+                    $post->comments_count = Comment::countCommentsByPost($post->id);
+                    $post->voted = PostVote::votedByUser($post->id, $_SESSION['user'] ?? 0);
+                }
+            }
         }
 
         self::loadView('post/list', [

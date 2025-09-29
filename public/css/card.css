@@ -13,19 +13,20 @@
   padding: 1rem;
   border-radius: var(--radius);
   background-color: var(--card);
-  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+  border: 1px solid var(--border);
   overflow: hidden;
   margin-bottom: 1rem;
   text-decoration: none;
   color: var(--card-foreground);
-  transition: all 0.3s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease;
   cursor: pointer;
   display: block;
   transform: translateY(0);
   transition: transform 0.3s ease;
 
   &:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
   }
 
   .card__link--full {
@@ -43,4 +44,160 @@
   top: 0.5rem;
   right: 0.5rem;
   z-index: 10;
+}
+
+.card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--muted);
+  flex: 0 0 auto;
+}
+
+.card__content {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.card__title {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--foreground);
+}
+
+.card__description {
+  margin: 0;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+
+.card__footer {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.card__actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.75rem;
+}
+
+.card__edit-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.card__upvotes,
+.card__downvotes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-right: 0.5rem;
+
+  .card__upvotes-count,
+  .card__downvotes-count {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+}
+
+.card__downvotes-count {
+  color: var(--destructive);
+}
+
+.vote__btn {
+  position: relative;
+  z-index: 100000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    transform 0.05s ease;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.vote__btn:hover {
+  background: var(--muted);
+  border-color: var(--input);
+}
+
+.vote__btn--up {
+  color: var(--primary);
+
+  &:hover {
+    background: var(--primary) !important;
+    color: var(--primary-foreground) !important;
+  }
+}
+
+.vote__btn--down {
+  color: var(--destructive);
+
+  &:hover {
+    background: var(--destructive);
+    color: var(--destructive-foreground);
+  }
+}
+
+.vote__btn--up.active {
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+}
+
+.vote__btn--down.active {
+  background: var(--destructive) !important;
+  color: var(--destructive-foreground) !important;
+}
+
+.vote__btn:active {
+  transform: scale(0.96);
+}
+
+.vote__btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.card__stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--muted-foreground);
+}
+
+.card__comments-count {
+  font-weight: 600;
+}
+
+.icon {
+  display: inline-block;
+  stroke: currentColor;
 }

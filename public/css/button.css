@@ -119,6 +119,7 @@
       var(--destructive) 8%,
       transparent
     ) !important;
+    color: var(--background) !important;
   }
 }
 

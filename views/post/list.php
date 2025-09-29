@@ -1,6 +1,6 @@
 <div class="page-header">
     <h1 class="page-title">Newest Posts</h1>
-    <p class="page-subtitle">Discover and explore our posts collection</p>
+    <p class="page-subtitle">Discover and explore our latest posts</p>
 </div>
 
 <section class="container">
@@ -18,17 +18,49 @@
     </form>
     <?php if (!empty($list) && is_array($list)): ?>
         <div class="card__container">
-
             <?php foreach ($list as $post): ?>
                 <div class="card">
                     <div class="card__header">
                         <div class="card__icon"></div>
                         <div class="card__content">
                             <h2 class="card__title"><?= htmlspecialchars($post->name) ?></h2>
-                            <p class="card__description"><?= htmlspecialchars($post->description) ?></p>
                         </div>
                     </div>
-                    <div class="card__meta">View Details</div>
+                    <div class="card__footer">
+                        <div class="card__actions">
+                            <div class="card__upvotes">
+                                <button class="vote__btn vote__btn--up <?= $post->voted === 1 ? 'active' : '' ?>" type="button"
+                                    aria-label="Upvote">
+                                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 19V6" />
+                                        <path d="m5 13 7-7 7 7" />
+                                    </svg>
+                                </button>
+                                <span class="card__upvotes-count">
+                                    <?= htmlspecialchars($post->votes >= 0 ? $post->votes : 0) ?></span>
+                            </div>
+
+                            <button class="vote__btn vote__btn--down <?= $post->voted === -1 ? 'active' : '' ?>" type="button"
+                                aria-label="Downvote">
+                                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M12 5v13" />
+                                    <path d="m19 11-7 7-7-7" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="card__stats">
+                            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
+                            </svg>
+                            <span class="card__comments-count"><?= htmlspecialchars($post->comments_count ?? 0) ?></span>
+                        </div>
+                    </div>
                     <a class="card__link--full" href="post/<?= $post->id ?>"></a>
                 </div>
             <?php endforeach; ?>

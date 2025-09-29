@@ -1,0 +1,10 @@
+.post-detail__title {
+  font-size: 3.5rem !important;
+  font-weight: 700;
+  margin: 0;
+}
+
+.post-detail__description {
+  font-size: 1.125rem !important;
+  color: var(--foreground);
+}
