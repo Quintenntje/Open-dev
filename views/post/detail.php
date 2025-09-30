@@ -11,6 +11,9 @@ t<section class="container container--sm">
     <div class="comments">
         <h2>Comments (<?= $totalComments ?>)</h2>
         <?php if (isset($_SESSION['user'])): ?>
+            <?php if (isset($error)): ?>
+                <p class="auth__error"><?= $error ?></p>
+            <?php endif; ?>
             <div class="comment-form">
                 <form action="/comments/create/<?= $post->id ?>" method="post">
                     <textarea class="comment-form__textarea textarea textarea--sm" name="content"
