@@ -36,7 +36,7 @@ class PostController extends BaseController
                 foreach ($posts as $post) {
                     $post->votes = PostVote::totalVotesByPost($post->id) ?? 0;
                     $post->comments_count = Comment::countCommentsByPost($post->id);
-                    $post->voted = PostVote::votedByUser($post->id, $_SESSION['user']);
+                    $post->voted = PostVote::votedByUser($post->id, $_SESSION['user'] ?? 0);
                 }
             }
         }
@@ -178,24 +178,23 @@ class PostController extends BaseController
 
 
         if (isset($_POST['upvote'])) {
-            $voted = PostVote::votedByUser($post_id, $_SESSION['user'] ?? 0);
+            $voted = PostVote::votedByUser($post_id, $_SESSION['user']);
             if ($voted) {
-                PostVote::updateVote($post_id, $_SESSION['user'] ?? 0, 1);
+                PostVote::updateVote($post_id, $_SESSION['user'], 1);
             } else {
-                PostVote::vote($post_id, 1, $_SESSION['user'] ?? 0);
+                PostVote::vote($post_id, 1, $_SESSION['user']);
             }
-            PostVote::vote($post_id, 1, $_SESSION['user'] ?? 0);
+
         }
 
-
         if (isset($_POST['downvote'])) {
-            $voted = PostVote::votedByUser($post_id, $_SESSION['user'] ?? 0);
+            $voted = PostVote::votedByUser($post_id, $_SESSION['user']);
             if ($voted) {
-                PostVote::updateVote($post_id, $_SESSION['user'] ?? 0, -1);
+                PostVote::updateVote($post_id, $_SESSION['user'], -1);
             } else {
-                PostVote::vote($post_id, -1, $_SESSION['user'] ?? 0);
+                PostVote::vote($post_id, -1, $_SESSION['user']);
             }
-            PostVote::vote($post_id, -1, $_SESSION['user'] ?? 0);
+
         }
 
 

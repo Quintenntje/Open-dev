@@ -40,7 +40,7 @@
                                     </svg>
                                 </button>
                                 <span class="card__upvotes-count">
-                                    <?= htmlspecialchars($post->votes >= 0 ? $post->votes : 0) ?></span>
+                                    <?= htmlspecialchars($post->votes) ?></span>
                             </div>
 
 
