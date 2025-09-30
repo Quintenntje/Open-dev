@@ -34,5 +34,23 @@ class PostVote extends BaseModel
         $db_items = $pdo_statement->fetchColumn();
         return $db_items;
     }
+    protected function vote($post, $vote, $user)
+    {
+
+        $sql = 'INSERT INTO `' . $this->table . '` (`post_id`, `user_id`, `vote`) VALUES (:post, :user, :vote)';
+        $pdo_statement = $this->db->prepare($sql);
+        $pdo_statement->execute([':post' => $post, ':user' => $user, ':vote' => $vote]);
+        $db_items = $pdo_statement->fetchObject();
+        return self::castToModel($db_items);
+    }
+
+    protected function updateVote($post, $user, $vote)
+    {
+        $sql = 'UPDATE `' . $this->table . '` SET `vote` = :vote WHERE `post_id` = :post AND `user_id` = :user';
+        $pdo_statement = $this->db->prepare($sql);
+        $pdo_statement->execute([':post' => $post, ':user' => $user, ':vote' => $vote]);
+        $db_items = $pdo_statement->fetchObject();
+        return self::castToModel($db_items);
+    }
 
 }

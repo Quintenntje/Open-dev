@@ -41,6 +41,8 @@ class PostController extends BaseController
             }
         }
 
+
+
         self::loadView('post/list', [
             'list' => $posts,
             'categories' => Category::all(),
@@ -96,7 +98,9 @@ class PostController extends BaseController
             $data['featured_image'] = null;
         }
 
+
         Post::create($data);
+
 
         self::redirect('/profile');
 
@@ -164,6 +168,41 @@ class PostController extends BaseController
             'search' => $name,
             'posts' => $posts ?? [],
         ]);
+    }
+
+    public function vote(): void
+    {
+
+        if (!isset($_SESSION['user'])) {
+            self::redirect('/login');
+        }
+
+        $post_id = $_POST['post_id'];
+
+
+        if (isset($_POST['upvote'])) {
+            $voted = PostVote::votedByUser($post_id, $_SESSION['user'] ?? 0);
+            if ($voted) {
+                PostVote::updateVote($post_id, $_SESSION['user'] ?? 0, 1);
+            } else {
+                PostVote::vote($post_id, 1, $_SESSION['user'] ?? 0);
+            }
+            PostVote::vote($post_id, 1, $_SESSION['user'] ?? 0);
+        }
+
+
+        if (isset($_POST['downvote'])) {
+            $voted = PostVote::votedByUser($post_id, $_SESSION['user'] ?? 0);
+            if ($voted) {
+                PostVote::updateVote($post_id, $_SESSION['user'] ?? 0, -1);
+            } else {
+                PostVote::vote($post_id, -1, $_SESSION['user'] ?? 0);
+            }
+            PostVote::vote($post_id, -1, $_SESSION['user'] ?? 0);
+        }
+
+
+        self::redirect('/posts');
     }
 
 

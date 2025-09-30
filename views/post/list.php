@@ -27,10 +27,11 @@
                         </div>
                     </div>
                     <div class="card__footer">
-                        <div class="card__actions">
+                        <form action="/post/<?= $post->id ?>/vote" method="post" class="card__actions">
+                            <input type="hidden" name="post_id" value="<?= $post->id ?>">
                             <div class="card__upvotes">
-                                <button class="vote__btn vote__btn--up <?= $post->voted === 1 ? 'active' : '' ?>" type="button"
-                                    aria-label="Upvote">
+                                <button name="upvote" class="vote__btn vote__btn--up <?= $post->voted === 1 ? 'active' : '' ?>"
+                                    type="submit" aria-label="Upvote">
                                     <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round">
@@ -42,8 +43,8 @@
                                     <?= htmlspecialchars($post->votes >= 0 ? $post->votes : 0) ?></span>
                             </div>
 
-                            <button class="vote__btn vote__btn--down <?= $post->voted === -1 ? 'active' : '' ?>" type="button"
-                                aria-label="Downvote">
+                            <button name="downvote" class="vote__btn vote__btn--down <?= $post->voted === -1 ? 'active' : '' ?>"
+                                type="submit" aria-label="Downvote">
                                 <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round">
@@ -51,7 +52,7 @@
                                     <path d="m19 11-7 7-7-7" />
                                 </svg>
                             </button>
-                        </div>
+                        </form>
                         <div class="card__stats">
                             <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
