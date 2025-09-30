@@ -43,6 +43,7 @@
                                     <?= htmlspecialchars($post->votes >= 0 ? $post->votes : 0) ?></span>
                             </div>
 
+
                             <button name="downvote" class="vote__btn vote__btn--down <?= $post->voted === -1 ? 'active' : '' ?>"
                                 type="submit" aria-label="Downvote">
                                 <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"

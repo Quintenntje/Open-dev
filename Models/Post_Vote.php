@@ -9,7 +9,7 @@ class PostVote extends BaseModel
 
     protected function votedByUser($post, $user)
     {
-        $sql = 'SELECT * FROM `' . $this->table . '` WHERE `post_id` = :post AND `user_id` = :user';
+        $sql = 'SELECT vote FROM `' . $this->table . '` WHERE `post_id` = :post AND `user_id` = :user LIMIT 1';
         $pdo_statement = $this->db->prepare($sql);
         $pdo_statement->execute([':post' => $post, ':user' => $user]);
         $db_items = $pdo_statement->fetchColumn();

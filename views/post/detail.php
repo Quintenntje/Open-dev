@@ -1,4 +1,4 @@
-<section class="container container--sm">
+t<section class="container container--sm">
     <div>
         <?php if (!empty($post->featured_image)): ?>
             <img src="/uploads/<?= htmlspecialchars($post->featured_image) ?>" alt="<?= htmlspecialchars($post->name) ?>">

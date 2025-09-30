@@ -36,12 +36,10 @@ class PostController extends BaseController
                 foreach ($posts as $post) {
                     $post->votes = PostVote::totalVotesByPost($post->id) ?? 0;
                     $post->comments_count = Comment::countCommentsByPost($post->id);
-                    $post->voted = PostVote::votedByUser($post->id, $_SESSION['user'] ?? 0);
+                    $post->voted = PostVote::votedByUser($post->id, $_SESSION['user']);
                 }
             }
         }
-
-
 
         self::loadView('post/list', [
             'list' => $posts,
@@ -100,7 +98,6 @@ class PostController extends BaseController
 
 
         Post::create($data);
-
 
         self::redirect('/profile');
 
