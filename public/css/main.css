@@ -15,6 +15,7 @@
 @import "textarea.css";
 @import "comments.css";
 @import "post.css";
+@import "hero.css";
 
 .container {
   max-width: 1500px;
@@ -146,48 +147,4 @@ section {
 .post-detail__footer {
   display: flex;
   gap: 0.5rem;
-}
-
-/* Comments */
-.comments {
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-}
-
-.comments__title {
-  margin: 0 0 0.75rem 0;
-  font-size: 1.25rem;
-}
-
-.comments__list {
-  display: grid;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-}
-
-.comment {
-  padding: 0.75rem;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-
-.comment__body {
-  margin: 0;
-}
-
-.comment-form {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.comment-form__textarea {
-  width: 100%;
-  min-height: 120px;
-  padding: 0.75rem;
-  border: 1px solid var(--input);
-  border-radius: var(--radius);
-  background: var(--card);
-  color: var(--foreground);
 }

@@ -1,120 +1,202 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/fMt3UYt0)
-[![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=20709552&assignment_repo_type=AssignmentRepo)
-# Base MVC
+# 🌟 Micro Community
 
-Dit project bevat een basis opzet van MVC (Model View Controller). En helpt je om sneller te kunnen ontwikkelen, code logisch te groeperen en onderdelen te hergebruiken.
+A vibrant community platform where developers can share ideas, collaborate on projects, and build the future of technology together. Built with PHP MVC architecture, this application provides a modern, intuitive interface for creating and engaging with community posts.
 
-## Onderdelen
+## ✨ Features
 
-| Functionaliteit | Omschrijving | Locatie |
-| ----------- | ----------- | ----------- |
-| Routing | Beslist wat er moet gebeuren met een URL en stuurt door naar Controller | /app.php |
-| Controller | Krijgt een request binnen op een method, haalt data op uit de model en stuurt dit door naar de juiste view | /Controllers/ |
-| Models | Staat in contact met de database, voert sql opdrachten uit en stuurt resultaat terug | /Models |
-| Views | Bevat de inhoud of een deel van de inhoud van een pagina | /views/... |
-| Templates | Bevat de volledige layout van de pagina | /views/_templates/... |
+### 👤 User Management
 
-## Installatie
+- **User Authentication** - Secure registration and login system
+- **User Profiles** - Personalized user profiles with activity tracking
+- **Session Management** - Persistent user sessions across the platform
 
-Installeer de nodige packages via [composer](https://getcomposer.org/).
+### 📝 Post Management
 
+- **Create Posts** - Share your ideas, questions, and projects with the community
+- **Edit Posts** - Update your posts with new information
+- **Delete Posts** - Remove posts you no longer need
+- **Browse Posts** - Explore all community posts in an organized list view
+- **Post Details** - View individual posts with full content and comments
+- **Search Functionality** - Find posts by keywords and topics
+- **Category System** - Organize posts by topics for easy discovery
+- **Image Uploads** - Attach images to your posts for better visualization
+
+### 💬 Engagement Features
+
+- **Comments System** - Engage in discussions with other community members
+- **Voting System** - Upvote and downvote posts to surface quality content
+- **Real-time Stats** - Track active community members, total posts, and available topics
+
+### 🎨 User Interface
+
+- **Modern Design** - Clean, responsive interface with intuitive navigation
+- **Hero Section** - Welcoming landing page with community stats
+- **Component-based CSS** - Modular styling system for consistent design
+- **Mobile Responsive** - Fully responsive design that works on all devices
+
+## 🛠️ Technologies Used
+
+- **PHP** - Server-side scripting language
+- **MVC Architecture** - Model-View-Controller design pattern for organized code
+- **Bramus Router** - Modern PHP routing library
+- **MySQL** - Relational database management
+- **Composer** - Dependency management
+- **phpdotenv** - Environment configuration management
+- **DDEV** - Docker-based local development environment
+
+## 📋 Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+- **DDEV** - For local development environment
+- **Composer** - For PHP dependency management
+- **MySQL Workbench** (or another DBMS) - For database management
+- **PHP 7.4+** - Required PHP version
+
+## 🚀 Getting Started
+
+### 1. Clone and Setup
+
+```bash
+# Clone the repository
+cd micro-community
 ```
+
+### 2. Configure DDEV
+
+If there's no `.ddev` folder or you need to reconfigure:
+
+```bash
+ddev config
+```
+
+**Important:** Make sure to set the root directory to `public` during configuration.
+
+> Ensure you have a unique name for your DDEV server. You can modify this later in `.ddev/config.yaml`
+
+### 3. Start the Server
+
+```bash
+ddev start
+```
+
+### 4. Install Dependencies
+
+If the `./vendor` folder doesn't exist, install dependencies via Composer:
+
+```bash
 ddev composer install
 ```
 
+### 5. Environment Configuration
 
-## Router
+1. Copy the example environment file:
 
-Nieuwe pagina's of bereikbare URL's moeten aangemaakt worden via de router class. De routes kunnen aangemaakt worden in `routes.php`
+   ```bash
+   cp example.env .env
+   ```
 
-Hier bouw je de url op en stuur je deze door naar de desbetreffende controller en een van zijn methods. Variabele elementen in de URL kan je toevoegen via regular expressions.
+2. Update the `.env` file with your configuration:
 
-bv:
+   ```env
+   BASE_URL=/
+   SITE_NAME="Micro Community"
+   DEV_MODE=true
 
-```
-$router->get('/cocktail/(\d+)', 'App\Controllers\CocktailController@detail');
-```
+   DB_CONNECTION=mysql
+   DB_HOST=db
+   DB_PORT=3306
+   DB_DATABASE=db
+   DB_USERNAME=db
+   DB_PASSWORD=db
+   ```
 
-> Voor de routing gebruik ik een externe library. 
-> [Meer info over de mogelijkheden kan je terugvinden op de GitHub pagina](https://github.com/bramus/router)
+### 6. Database Setup
 
-## Controller
+#### Connect to the Database
 
-Deze controller stuurt dus de request door naar de desbetreffende  method. CocktailController@detail wil dus zeggen dat bij de url http://localhost:8888/cocktail/1 de method `detail` wordt aanroepen in de `CocktailController` met als parameter '1'.
+1. Open MySQL Workbench or your preferred DBMS
+2. Run `ddev describe` to find your MySQL server port (e.g., 9876)
+3. Connect with these credentials:
+   ```
+   Host: 127.0.0.1
+   Port: [Port from ddev describe]
+   User: root
+   Password: root
+   ```
 
-Een controller staat dus in voor het bekijken van de request en het versturen van de uiteindelijke response.
+#### Import Database
 
-Je kan hier validatie doen van data afkomstig van de request URI of via een formulier ($_POST).
-Daarnaast kan je ook data ophalen uit cookies of de session.
+1. You'll see a database named `db` in the schema list
+2. Double-click the database name to connect (it will appear in bold)
+3. Import your SQL file via `File` > `Open SQL Script...`
+4. Execute the script (lightning bolt icon in MySQL Workbench)
 
-Afhankelijk van de soort pagina zal de controller dus data moeten ophalen. Bijvoorbeeld via een of meerdere models. Bv: `Cocktail::find($id)`
+> **Note:** PHP connects to the database using different credentials (as shown in InDocker section of `ddev describe`):
+>
+> ```
+> Host: db
+> Port: 3306
+> User: db
+> Password: db
+> Database: db
+> ```
 
-Met behulp van de views en de nodige data zal de response HTML opgebouwd worden via de method `loadView` uit de `BaseController`.
+### 7. Launch the Application
 
-```
-<?php
-
-namespace App\Controllers;
-use App\Models\Cocktail;
-
-class CocktailController extends BaseController {
-
-    public static function detail ($id) {
-        $cocktail = Cocktail::find($id);
-
-        self::loadView('/cocktail/detail', [
-            'cocktail' => $cocktail
-        ]);
-    }
-
-}
-```
-
-## Model
-
-Een model is een voorstelling van een object uit onze database. In veel gevallen zal een tabel dus een bijhorende model hebben. Indien we een lege model class maken en afleiden van de `BaseModel` dan zitten hier reeds basis methods in zoals `getAll`, `find` of `delete`.
-
-Willen we niet deze standaard methods dan moeten we een nieuwe method aanmaken in deze nieuw aangemaakte model. Wil je een method aanmaken dat bruikbaar is voor alle models dan kan dit in de `BaseModel`.
-
-```
-<?php
-namespace App\Models;
-
-class Cocktail extends BaseModel {
-    public function MijnSpecifiekeMethod() {
-        //eigen code...
-    }
-}
+```bash
+ddev launch
 ```
 
-## Views
+Or click on one of the URLs listed in `ddev describe`.
 
-De view wordt opgeroepen vanuit de Controller of vanuit een andere view. En stelt de html van de pagina voor.
-
-Hierin zit enkel de data, niet de volledige html. Deze zit in de template. 
-
-Hieronder een voorbeeld van de view `/views/cocktail/detail.php`.
+## 📁 Project Structure
 
 ```
-<h1><?= $cocktail->name; ?></h1>
-<img src="/images/cocktails/<?= $cocktail->photo; ?>">
-<p><?= $cocktail->description; ?></p>
+micro-community/
+├── Controllers/          # Application controllers
+│   ├── AuthController.php
+│   ├── PostController.php
+│   ├── CommentController.php
+│   └── ProfileController.php
+├── Models/              # Data models
+│   ├── User.php
+│   ├── Post.php
+│   ├── Comment.php
+│   └── Category.php
+├── views/               # View templates
+│   ├── home.php
+│   ├── login.php
+│   ├── register.php
+│   ├── post/
+│   └── profile/
+├── public/              # Public assets
+│   ├── css/            # Stylesheets
+│   ├── js/             # JavaScript files
+│   ├── uploads/        # User uploaded files
+│   └── index.php       # Application entry point
+├── routes.php           # Application routes
+├── config.php           # Configuration settings
+├── composer.json        # PHP dependencies
+└── .env                # Environment variables
 ```
 
-### Layouts
+## 💡 Usage Tips
 
-De layout omvat de volledige html structuur met `<head>` en `<body>`. De variabele `$content` wordt vervangen door de inhoud van de view die werd aangeroepen vanuit de controller. En kan je aanpassen in `/views/_layout/main.php`. Je kan bij de loadView als 3e parameter een andere layout meegeven
+1. **Creating Posts**: Log in and click "Create Post" from the home page or navigation
+2. **Engaging with Content**: Use the voting system to help surface quality content
+3. **Finding Topics**: Use categories and search to discover relevant discussions
+4. **Building Your Profile**: Keep posting and commenting to build your community presence
 
-```
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    ...
-</head>
-<body>
-    <main>
-        <?= $content; ?>
-    </main>
-</body>
-</html>
-```
+## 🔧 Development
+
+The project follows MVC architecture with:
+
+- **Models** handle database operations and business logic
+- **Views** contain the presentation layer
+- **Controllers** coordinate between Models and Views
+
+CSS is organized in a component-based system for maintainability and reusability.
+
+
+
