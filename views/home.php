@@ -27,8 +27,8 @@
         </div>
 
         <div class="hero__stats">
-            <div class="stat-card">
-                <div class="stat-card__icon">
+            <div class="hero__stat-card">
+                <div class="hero__stat-card__icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
@@ -37,14 +37,14 @@
                         <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                     </svg>
                 </div>
-                <div class="stat-card__content">
-                    <div class="stat-card__value">Active</div>
-                    <div class="stat-card__label">Community</div>
+                <div class="hero__stat-card__content">
+                    <div class="hero__stat-card__value">Active</div>
+                    <div class="hero__stat-card__label">Community</div>
                 </div>
             </div>
 
-            <div class="stat-card">
-                <div class="stat-card__icon">
+            <div class="hero__stat-card">
+                <div class="hero__stat-card__icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
@@ -52,23 +52,23 @@
                         <line x1="12" x2="12" y1="2" y2="15" />
                     </svg>
                 </div>
-                <div class="stat-card__content">
-                    <div class="stat-card__value"><?= is_array($latestPosts) ? count($latestPosts) : 0 ?>+</div>
-                    <div class="stat-card__label">Posts</div>
+                <div class="hero__stat-card__content">
+                    <div class="hero__stat-card__value"><?= is_array($latestPosts) ? count($latestPosts) : 0 ?>+</div>
+                    <div class="hero__stat-card__label">Posts</div>
                 </div>
             </div>
 
-            <div class="stat-card">
-                <div class="stat-card__icon">
+            <div class="hero__stat-card">
+                <div class="hero__stat-card__icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
                         <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
                     </svg>
                 </div>
-                <div class="stat-card__content">
-                    <div class="stat-card__value"><?= is_array($categories) ? count($categories) : 0 ?>+</div>
-                    <div class="stat-card__label">Topics</div>
+                <div class="hero__stat-card__content">
+                    <div class="hero__stat-card__value"><?= is_array($categories) ? count($categories) : 0 ?>+</div>
+                    <div class="hero__stat-card__label">Topics</div>
                 </div>
             </div>
         </div>

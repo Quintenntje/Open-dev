@@ -10,7 +10,7 @@
                 <div class="stat-label">Total Posts</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number"><?= $totalVotes ?></div>
+                <div class="stat-number"><?= $totalVotes ?? 0 ?></div>
                 <div class="stat-label">Total Votes</div>
             </div>
             <div class="stat-card">

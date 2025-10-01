@@ -161,9 +161,19 @@ class PostController extends BaseController
         $name = $_GET['name'] ?? '';
         $posts = Post::search($name);
 
+        if (!empty($posts) && is_array($posts)) {
+            foreach ($posts as $post) {
+                $post->votes = PostVote::totalVotesByPost($post->id) ?? 0;
+                $post->voted = PostVote::votedByUser($post->id, $_SESSION['user'] ?? 0);
+                $post->comments_count = Comment::countCommentsByPost($post->id);
+            }
+        }
+
         self::loadView('post/search', [
             'search' => $name,
             'posts' => $posts ?? [],
+
+
         ]);
     }
 
